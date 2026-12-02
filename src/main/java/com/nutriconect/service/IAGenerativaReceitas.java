@@ -43,8 +43,10 @@ public class IAGenerativaReceitas {
 
     public String gerarReceitaAproveitamentoTotal(List<String> ingredientes) {
         if (apiKey == null || apiKey.isBlank()) {
+            // O detalhe da configuração fica só no log; o usuário não precisa saber o nome da variável.
+            log.error("Chave da API do Gemini não configurada: defina a variável de ambiente GEMINI_API_KEY.");
             throw new IAIndisponivelException(
-                    "Chave da API do Gemini não configurada (variável GEMINI_API_KEY).");
+                    "O serviço de receitas está indisponível no momento. Tente novamente mais tarde.");
         }
 
         String prompt = "Você é um chef de cozinha especialista no ODS 2 (Fome Zero) e em aproveitamento total de alimentos. "
