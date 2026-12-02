@@ -2,6 +2,14 @@
 
 Sistema de gestão desenvolvido para apoiar Organizações Não Governamentais (ONGs) no processo de captação, organização e distribuição de alimentos doados por comércios locais. O sistema busca reduzir o desperdício alimentar e fortalecer a capacidade operacional de instituições que atuam diretamente no combate à fome.
 
+## API na nuvem (Entrega 5)
+
+> **🌐 URL pública da API: [https://nutriconect-api.onrender.com](https://nutriconect-api.onrender.com)**
+>
+> A API roda no **Render** e o banco de dados PostgreSQL no **Supabase**. Sem token, a rota `/api/ingredientes` responde `401`, o que mostra que a API está no ar e protegida.
+>
+> No plano gratuito do Render, a API dorme depois de 15 minutos sem uso, e a primeira requisição pode levar cerca de 50 segundos. Para usar o front-end com essa API, veja [Apontando o front-end para a API na nuvem](#apontando-o-front-end-para-a-api-na-nuvem).
+
 ## 🎥 Vídeo explicativo (Entrega 4)
 
 > **▶️ [Assista ao vídeo do NutriConect](https://youtu.be/g0QE6MFsL3s)**
@@ -10,6 +18,7 @@ Sistema de gestão desenvolvido para apoiar Organizações Não Governamentais (
 
 ## Índice
 
+* [API na nuvem (Entrega 5)](#api-na-nuvem-entrega-5)
 * [Vídeo explicativo (Entrega 4)](#-vídeo-explicativo-entrega-4)
 * [Sobre o Projeto](#sobre-o-projeto)
 * [Contextualização: por que o ODS 2](#contextualização-por-que-o-ods-2-fome-zero-e-agricultura-sustentável)
@@ -190,6 +199,7 @@ App (navegador) -> API (Render) -> Banco (Supabase)
 * **Geração de receitas com IA (Google Gemini)**: a partir de uma lista de ingredientes, devolve uma receita de aproveitamento total, alinhada ao ODS 2. Inclui tempo limite e novas tentativas automáticas quando o serviço está sobrecarregado.
 * **Validação de dados e respostas de erro padronizadas** em JSON (`400`, `404`, `405`, `422`, `500` e `503`), sem expor detalhes internos.
 * **Modelo de dados relacional alinhado ao diagrama do grupo**: usuário, doador, receptor, doação, item da doação, status da doação, ingrediente, estoque, receita e receita–ingrediente (10 tabelas).
+* **API e banco hospedados na nuvem**: a API roda no Render (Docker, plano gratuito) e o PostgreSQL no Supabase, com URL pública. Os segredos ficam nas variáveis de ambiente do Render, fora do código.
 * **Front-end em React (2 telas)**, que consome a API do back-end:
   * **Acesso** (`/`): apresentação do projeto, com login e cadastro de doador ou ONG.
   * **Painel** (`/painel`, só para quem fez login): buscar ONGs próximas pelo CEP, registrar uma nova doação e gerar uma receita com IA.
@@ -229,6 +239,9 @@ O back-end libera o endereço do front-end local por CORS (veja [Segurança](#se
 | Inteligência Artificial | Google Gemini API, consumida apenas pelo backend |
 | Front-end | React 19, React Router e Vite |
 | Build | Maven (back-end) e npm (front-end) |
+| Contêineres | Docker (Dockerfile em duas etapas: Maven compila e uma imagem menor só roda o `.jar`) |
+| Hospedagem da API | Render (plano gratuito, via Docker) |
+| Banco na nuvem | PostgreSQL no Supabase (conexão pelo Session pooler) |
 | Testes | JUnit 5, Mockito e Spring Test (`MockRestServiceServer`) |
 | Arquitetura e modelagem | Modelo C4 e diagramas UML (veja as seções acima) |
 
