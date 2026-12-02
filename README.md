@@ -11,7 +11,6 @@ Sistema de gestão desenvolvido para apoiar Organizações Não Governamentais (
 ## Índice
 
 * [Vídeo explicativo (Entrega 4)](#-vídeo-explicativo-entrega-4)
-
 * [Sobre o Projeto](#sobre-o-projeto)
 * [Contextualização: por que o ODS 2](#contextualização-por-que-o-ods-2-fome-zero-e-agricultura-sustentável)
 * [O Problema](#o-problema-desperdício-de-alimentos-no-comércio-local-e-vulnerabilidade-das-ongs)
@@ -24,9 +23,11 @@ Sistema de gestão desenvolvido para apoiar Organizações Não Governamentais (
 * [Tecnologias Utilizadas](#tecnologias-utilizadas)
 * [Instalação](#instalação)
 * [Deploy na nuvem](#deploy-na-nuvem)
+* [Apontando o front-end para a API na nuvem](#apontando-o-front-end-para-a-api-na-nuvem)
 * [Como Usar](#como-usar)
 * [Contribuição](#contribuição)
 * [Segurança](#segurança)
+
 ## Sobre o Projeto
 
 Este repositório contém o código fonte de um sistema de gestão desenvolvido para apoiar Organizações Não Governamentais (ONGs) no processo de captação, organização e distribuição de alimentos doados por comércios locais. O sistema busca reduzir o desperdício alimentar e fortalecer a capacidade operacional de instituições que atuam diretamente no combate à fome.
@@ -35,9 +36,9 @@ Este repositório contém o código fonte de um sistema de gestão desenvolvido 
 
 A escolha do Objetivo de Desenvolvimento Sustentável (ODS) 2, Fome Zero e Agricultura Sustentável, definido pela Agenda 2030 da ONU, se justifica pela conexão direta entre o problema identificado e as metas propostas por esse objetivo.
 
-O ODS 2 não trata apenas da produção de alimentos, mas também da garantia de acesso a alimentação adequada e da redução de perdas ao longo de toda a cadeia produtiva e de distribuição. Entre suas metas, destaca se o compromisso de reduzir pela metade o desperdício de alimentos per capita mundial nos níveis de varejo e consumo, além de diminuir as perdas na cadeia de produção e abastecimento.
+O ODS 2 não trata apenas da produção de alimentos, mas também da garantia de acesso a alimentação adequada e da redução de perdas ao longo de toda a cadeia produtiva e de distribuição. Entre suas metas, destaca-se o compromisso de reduzir pela metade o desperdício de alimentos per capita mundial nos níveis de varejo e consumo, além de diminuir as perdas na cadeia de produção e abastecimento.
 
-No contexto local, observa se um paradoxo recorrente: enquanto estabelecimentos comerciais descartam diariamente alimentos ainda próprios para consumo, famílias em situação de insegurança alimentar continuam sem acesso regular à comida. Esse projeto se propõe a atuar exatamente nessa lacuna, funcionando como uma ponte tecnológica entre a oferta (comércios com excedentes) e a demanda (ONGs que atendem populações vulneráveis), contribuindo diretamente para as metas do ODS 2.
+No contexto local, observa-se um paradoxo recorrente: enquanto estabelecimentos comerciais descartam diariamente alimentos ainda próprios para consumo, famílias em situação de insegurança alimentar continuam sem acesso regular à comida. Esse projeto se propõe a atuar exatamente nessa lacuna, funcionando como uma ponte tecnológica entre a oferta (comércios com excedentes) e a demanda (ONGs que atendem populações vulneráveis), contribuindo diretamente para as metas do ODS 2.
 
 ## O Problema: Desperdício de Alimentos no Comércio Local e Vulnerabilidade das ONGs
 
@@ -72,7 +73,7 @@ Diante desse cenário, o sistema desenvolvido neste projeto tem como objetivo of
 * Acompanhar a distribuição para beneficiários;
 * Facilitar a comunicação e o histórico de parcerias com doadores.
 
-Com isso, busca se reduzir o desperdício de alimentos, fortalecer a capacidade operacional das ONGs e contribuir de forma concreta para as metas do ODS 2 no contexto local.
+Com isso, busca-se reduzir o desperdício de alimentos, fortalecer a capacidade operacional das ONGs e contribuir de forma concreta para as metas do ODS 2 no contexto local.
 
 ## Público Alvo
 
@@ -318,6 +319,32 @@ As variáveis opcionais (`GEMINI_MODEL`, `JWT_EXPIRACAO_MINUTOS` e `GEOCODIFICAC
 * Use o **Session pooler** do Supabase na `DB_URL`, e não a conexão direta: a conexão direta só funciona por IPv6, que o Render gratuito não tem.
 * No Render gratuito, a API **dorme** depois de 15 minutos sem uso e a primeira requisição demora cerca de 50 segundos. Abra a URL da API alguns minutos antes de uma demonstração.
 * O Supabase gratuito **pausa** o projeto depois de 7 dias sem uso. Para reativar, entre no painel e clique em **Restore**.
+
+## Apontando o front-end para a API na nuvem
+
+Para o front-end usar a API publicada no Render, em vez de uma API rodando no seu computador:
+
+1. Entre na pasta `frontend`.
+2. Crie o arquivo `.env` a partir do modelo:
+   ```
+   copy .env.example .env
+   ```
+   No Linux, macOS ou Git Bash, use `cp .env.example .env`.
+3. Abra o `.env` e defina a URL da API:
+   ```
+   VITE_API_URL=https://nutriconect-api.onrender.com
+   ```
+   Não deixe espaços antes ou depois do `=` e não coloque barra no final da URL.
+4. Instale as dependências e rode o servidor de desenvolvimento:
+   ```
+   npm install
+   npm run dev
+   ```
+5. Acesse http://localhost:5173.
+
+O arquivo `.env` não vai para o repositório, porque está no `.gitignore`. Se o `npm run dev` já estava rodando quando você editou o `.env`, pare o servidor com `Ctrl+C` e rode de novo, pois o Vite só lê a variável na inicialização.
+
+**Atenção:** a API está no plano gratuito do Render, que entra em modo de espera após 15 minutos sem uso. A primeira requisição pode levar cerca de 50 segundos. Se aparecer "Não foi possível conectar à API", espere um minuto e tente novamente.
 
 ## Como Usar
 
