@@ -20,7 +20,7 @@ class ServicoGeocodificacaoTest {
 
     private final RestTemplate rest = new RestTemplate();
     private final MockRestServiceServer server = MockRestServiceServer.createServer(rest);
-    private final ServicoGeocodificacao servico = new ServicoGeocodificacao(rest, URL);
+    private final ServicoGeocodificacao servico = new ServicoGeocodificacao(rest, URL, "");
 
     @Test
     void converteCepEmCoordenadas() {
@@ -53,6 +53,38 @@ class ServicoGeocodificacaoTest {
     @Test
     void falhaDoServidorViraServicoIndisponivel() {
         server.expect(requestTo(URL + "01001000")).andRespond(withServerError());
+        assertThrows(GeocodificacaoIndisponivelException.class, () -> servico.buscarCoordenadasPorCep("01001000"));
+    }
+
+    @Test
+    void enviaAChaveNoCabecalhoQuandoConfigurada() {
+        ServicoGeocodificacao comChave = new ServicoGeocodificacao(rest, URL, "chave-de-teste");
+        server.expect(requestTo(URL + "01001000"))
+                .andExpect(header("x-api-key", "chave-de-teste"))
+                .andRespond(withSuccess("{\"lat\":\"-23.55\",\"lng\":\"-46.63\"}", MediaType.APPLICATION_JSON));
+
+        Coordenadas c = comChave.buscarCoordenadasPorCep("01001000");
+
+        assertEquals(-23.55, c.latitude(), 0.0000001);
+        server.verify();
+    }
+
+    @Test
+    void naoEnviaCabecalhoDeChaveQuandoNaoConfigurada() {
+        server.expect(requestTo(URL + "01001000"))
+                .andExpect(headerDoesNotExist("x-api-key"))
+                .andRespond(withSuccess("{\"lat\":\"-23.55\",\"lng\":\"-46.63\"}", MediaType.APPLICATION_JSON));
+
+        servico.buscarCoordenadasPorCep("01001000");
+
+        server.verify();
+    }
+
+    @Test
+    void cotaExcedidaViraServicoIndisponivel() {
+        server.expect(requestTo(URL + "01001000"))
+                .andRespond(withStatus(HttpStatus.TOO_MANY_REQUESTS).contentType(MediaType.APPLICATION_JSON)
+                        .body("{\"status\":429,\"code\":\"QuotaExceeded\"}"));
         assertThrows(GeocodificacaoIndisponivelException.class, () -> servico.buscarCoordenadasPorCep("01001000"));
     }
 
