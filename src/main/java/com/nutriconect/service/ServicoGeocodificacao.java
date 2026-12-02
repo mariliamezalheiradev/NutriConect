@@ -7,6 +7,9 @@ import com.nutriconect.exception.RecursoNaoEncontradoException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClientException;
@@ -19,11 +22,18 @@ public class ServicoGeocodificacao {
 
     private final RestTemplate restTemplate;
     private final String urlBase;
+    private final String apiKey;
 
+    /**
+     * A chave (GEOCODIFICACAO_API_KEY) é opcional. Sem ela, a API de CEP aplica uma cota por endereço de rede,
+     * e em hospedagens com IP compartilhado (como o Render) a cota costuma estourar (erro 429).
+     */
     public ServicoGeocodificacao(RestTemplate restTemplate,
-                                 @Value("${geocodificacao.url:https://cep.awesomeapi.com.br/json/}") String urlBase) {
+                                 @Value("${geocodificacao.url:https://cep.awesomeapi.com.br/json/}") String urlBase,
+                                 @Value("${geocodificacao.api-key:}") String apiKey) {
         this.restTemplate = restTemplate;
         this.urlBase = urlBase;
+        this.apiKey = apiKey == null ? "" : apiKey.trim();
     }
 
     /** Remove traço e espaços e exige 8 números. */
@@ -38,7 +48,14 @@ public class ServicoGeocodificacao {
     public Coordenadas buscarCoordenadasPorCep(String cep) {
         String numeros = normalizarCep(cep);
         try {
-            JsonNode resposta = restTemplate.getForObject(urlBase + numeros, JsonNode.class);
+            // A chave vai no cabeçalho (e não na URL) para não aparecer em logs.
+            HttpHeaders cabecalhos = new HttpHeaders();
+            if (!apiKey.isEmpty()) {
+                cabecalhos.set("x-api-key", apiKey);
+            }
+            JsonNode resposta = restTemplate
+                    .exchange(urlBase + numeros, HttpMethod.GET, new HttpEntity<>(cabecalhos), JsonNode.class)
+                    .getBody();
             JsonNode lat = resposta == null ? null : resposta.get("lat");
             JsonNode lng = resposta == null ? null : resposta.get("lng");
             if (lat == null || lng == null || lat.asText().isBlank() || lng.asText().isBlank()) {
