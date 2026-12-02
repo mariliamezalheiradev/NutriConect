@@ -146,7 +146,7 @@ export default function NovaDoacao({ receptorId, onSucesso }) {
       {!receptorId && (
         <p role="status">
           Nenhuma ONG selecionada: a doação será registrada sem ONG de destino.
-          Para escolher uma, use a busca acima.
+          Para escolher uma, abra a seção ONGs perto e clique em Escolher.
         </p>
       )}
 
