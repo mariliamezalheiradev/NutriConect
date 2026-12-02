@@ -4,7 +4,7 @@ Sistema de gestão desenvolvido para apoiar Organizações Não Governamentais (
 
 ## 🎥 Vídeo explicativo (Entrega 4)
 
-> **▶️ [Assista ao vídeo do NutriConect](COLE_AQUI_O_LINK_DO_VIDEO)**
+> **▶️ [Assista ao vídeo do NutriConect](https://youtu.be/g0QE6MFsL3s)**
 >
 > Em 3 a 5 minutos, a equipe mostra as telas do aplicativo funcionando, apresenta o código do front-end e explica como ele se comunica com a API (back-end).
 
