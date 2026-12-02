@@ -40,7 +40,7 @@
 ## 1. Lucas – Abertura: problema, ODS 2 e o que há de novo (0:00 – 0:20)
 **Na tela:** página inicial do app.
 
-> "Oi, nós somos o grupo do NutriConect. Todo dia, mercados e feiras jogam fora comida que ainda pode ser consumida, enquanto ONGs que combatem a fome não têm doações regulares. O NutriConect conecta esses dois lados e apoia o ODS 2, Fome Zero. Nesta entrega, a API e o banco de dados saíram dos nossos computadores e foram para a nuvem. Cada um vai mostrar a sua parte."
+> "Oi, nós somos o grupo do NutriConect. Nosso sistema conecta comércios que têm alimentos disponíveis a ONGs que precisam de doações, contribuindo para o ODS 2, Fome Zero. Nesta Entrega 5, nossa equipe levou a API e o banco de dados para a nuvem. Eu também fiquei responsável por organizar o roteiro deste vídeo, para apresentar o trabalho desenvolvido por cada integrante."
 
 ## 2. Marcelo – Dockerfile e porta para o deploy (0:20 – 0:45)
 **Na tela:** `Dockerfile` e, no `application.properties`, a linha `server.port=${PORT:8080}`.
