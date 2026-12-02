@@ -191,7 +191,7 @@ App (navegador) -> API (Render) -> Banco (Supabase)
 
 ### Disponíveis nesta versão
 * **Cadastro de doadores**, com senha criptografada (BCrypt) e verificação de e-mail duplicado.
-* **Cadastro de receptores (ONGs) com geocodificação**: a ONG informa o CEP, o servidor converte o CEP em latitude e longitude pela AwesomeAPI (gratuita, sem chave) e guarda as coordenadas no banco.
+* **Cadastro de receptores (ONGs) com geocodificação**: a ONG informa o CEP, o servidor converte o CEP em latitude e longitude pela AwesomeAPI (gratuita; em hospedagens com IP compartilhado, como o Render, use a chave grátis em `GEOCODIFICACAO_API_KEY`) e guarda as coordenadas no banco.
 * **Busca de ONGs próximas**: dado o CEP do doador e um raio em km, devolve as ONGs dentro do raio, da mais perto para a mais longe, com a distância em linha reta (fórmula de Haversine).
 * **Login com Spring Security e token JWT**: as rotas, exceto o cadastro de doador, o cadastro de ONG e o login, exigem o token. Os papéis `DOADOR` e `RECEPTOR` definem o que cada usuário pode fazer; só um doador registra doações, e sempre em seu próprio nome.
 * **Cadastro e listagem de ingredientes** (nome, categoria, unidade e validade).
@@ -282,6 +282,7 @@ Nenhum segredo fica no código: a aplicação lê tudo de variáveis de ambiente
 | `JWT_SECRET` | recomendada | gerada ao iniciar | Segredo que assina os tokens de login, com **no mínimo 32 caracteres**. Sem ela, a aplicação gera um segredo aleatório a cada início e os tokens deixam de valer ao reiniciar |
 | `JWT_EXPIRACAO_MINUTOS` | não | `60` | Validade do token, em minutos |
 | `GEOCODIFICACAO_URL` | não | `https://cep.awesomeapi.com.br/json/` | Endereço da API que converte CEP em coordenadas. Só mude para trocar de API |
+| `GEOCODIFICACAO_API_KEY` | recomendada na nuvem | vazio | Chave grátis da AwesomeAPI (conta em awesomeapi.com.br, seção **API Keys**; 100 mil consultas por mês). Sem ela, hospedagens com IP compartilhado, como o Render, recebem o erro `429` e o cadastro de ONG e a busca por CEP falham. É enviada no cabeçalho `x-api-key` |
 
 > **Nunca** escreva a chave ou a senha em arquivos do projeto nem as envie ao Git.
 
@@ -347,6 +348,7 @@ A API roda no **Render** (a partir do `Dockerfile` da raiz do projeto) e o banco
 | `DB_PASSWORD` | Senha do banco | A senha definida ao criar o projeto no Supabase |
 | `JWT_SECRET` | Segredo que assina os tokens de login (mínimo de 32 caracteres) | Gerado **só para a nuvem**, diferente do usado no computador (veja "Gerando o `JWT_SECRET`" na seção de instalação) |
 | `GEMINI_API_KEY` | Chave da API do Gemini, usada para gerar receitas | Google AI Studio |
+| `GEOCODIFICACAO_API_KEY` | Chave da API de CEP (AwesomeAPI), usada no cadastro de ONG e na busca por CEP | Conta gratuita em awesomeapi.com.br, seção **API Keys** |
 | `PORT` | Porta em que a API escuta | O próprio Render define esta variável; não é preciso cadastrá-la |
 
 As variáveis opcionais (`GEMINI_MODEL`, `JWT_EXPIRACAO_MINUTOS` e `GEOCODIFICACAO_URL`) estão descritas na seção de instalação.
@@ -357,6 +359,7 @@ As variáveis opcionais (`GEMINI_MODEL`, `JWT_EXPIRACAO_MINUTOS` e `GEOCODIFICAC
 * Use o **Session pooler** do Supabase na `DB_URL`, e não a conexão direta: a conexão direta só funciona por IPv6, que o Render gratuito não tem.
 * No Render gratuito, a API **dorme** depois de 15 minutos sem uso e a primeira requisição demora cerca de 50 segundos. Abra a URL da API alguns minutos antes de uma demonstração.
 * O Supabase gratuito **pausa** o projeto depois de 7 dias sem uso. Para reativar, entre no painel e clique em **Restore**.
+* Sem a `GEOCODIFICACAO_API_KEY`, o Render pode receber erro `429` da API de CEP (a cota é por endereço de rede e o do Render é compartilhado). Nesse caso, o cadastro de ONG e a busca por CEP respondem `503`.
 
 ## Apontando o front-end para a API na nuvem
 
