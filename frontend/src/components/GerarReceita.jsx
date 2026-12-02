@@ -74,7 +74,8 @@ function GerarReceita() {
         return;
       }
       if (e.status === 503) {
-        setErro("A IA está ocupada, tente de novo em instantes.");
+        // O back-end já informa o motivo certo (IA sobrecarregada, serviço indisponível etc.).
+        setErro(e.message || "A IA está indisponível no momento, tente de novo em instantes.");
       } else if (e.status === 400) {
         setErro(e.message);
       } else if (!e.status) {

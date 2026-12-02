@@ -37,7 +37,11 @@ class IAGenerativaReceitasTest {
     @Test
     void falhaSemChaveConfigurada() {
         IAGenerativaReceitas ia = new IAGenerativaReceitas(new RestTemplate(), "", "modelo-teste", 3, 0);
-        assertThrows(IAIndisponivelException.class, () -> ia.gerarReceitaAproveitamentoTotal(List.of("arroz")));
+        IAIndisponivelException erro = assertThrows(IAIndisponivelException.class,
+                () -> ia.gerarReceitaAproveitamentoTotal(List.of("arroz")));
+        // A mensagem vai para a tela: não pode dizer que a IA está "ocupada" nem expor o nome da variável.
+        assertFalse(erro.getMessage().contains("GEMINI_API_KEY"));
+        assertFalse(erro.getMessage().contains("sobrecarregada"));
     }
 
     @Test
