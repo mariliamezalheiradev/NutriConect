@@ -36,7 +36,7 @@ Consulta feita direto no banco da nuvem depois dos testes:
 | Doações com ONG de destino | 1 |
 | ONG gravada | CEP `01310100`, com latitude e longitude do CEP |
 
-Os dados enviados pela API aparecem no banco, o que confirma que a API no Render grava no Supabase.
+Os dados enviados pela API aparecem no banco, o que confirma que a API no Render grava no Supabase. O print do Table Editor (as 10 tabelas e a `tb_doacao` com as 3 doações) está anexado na issue #75.
 
 ## Problema encontrado e resolvido
 
@@ -51,9 +51,8 @@ Durante o deploy que aplica a variável, as primeiras requisições ainda respon
 
 - **Pelo front-end:** os fluxos acima foram executados direto na API. O front apontando para a nuvem está descrito no README (seção "Apontando o front-end para a API na nuvem") e foi testado antes com a API local.
 - **API dormindo:** o tempo da primeira chamada depois de 15 minutos parados não foi medido. O comportamento esperado do plano grátis do Render é de cerca de 50 segundos.
-- **Print do Table Editor do Supabase:** a conferência foi feita por consulta ao banco, e não por imagem.
 
-## Problemas abertos
+## Outros problemas encontrados nos testes (corrigidos)
 
-- #84: a tela de receita mostra "A IA está ocupada" mesmo quando o problema é outro.
-- #85: o aviso da tela de doação manda "usar a busca acima", mas a busca fica em outra seção.
+- #84: a tela de receita mostrava "A IA está ocupada" mesmo quando o problema era outro. Corrigido no PR #91: a tela passou a mostrar a mensagem real do back-end, e a mensagem de chave ausente não expõe mais o nome da variável de ambiente.
+- #85: o aviso da tela de doação mandava "usar a busca acima", mas a busca fica em outra seção. Corrigido no PR #90: o aviso agora manda abrir a seção "ONGs perto".
